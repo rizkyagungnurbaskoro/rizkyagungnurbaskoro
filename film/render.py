@@ -8,7 +8,7 @@ Every image comes out twice: the negative for dark mode and the print for light 
 import json
 import math
 import os
-import struct
+import signal
 import sys
 import urllib.request
 from datetime import date, timedelta
@@ -22,7 +22,8 @@ GLYPHS = json.loads((ROOT / "film/glyphs.json").read_text())
 LOGOS = json.loads((ROOT / "film/logos.json").read_text())   # simple-icons.org, CC0
 GOLDEN = 137.50776          # degrees between petals, as in a real flower
 MAX_PETALS = 89
-MAX_ROSES = 18              # also named in the README and in the thank-you comment
+MAX_ROSES = 18              # also named in the thank-you comment
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 THEMES = {
     "negative": {"film": "#F4709B", "edge": "#2B0817", "frame": "#0B0709", "ink": "#FFEFF3", "soft": "#CF9DAD", "pink": "#FF7BA5", "hot": "#FF3D7F",
@@ -42,6 +43,7 @@ def n(v):
 def text(s, x, y, size, fill, face="mono", track=0.0, anchor="start"):
     """Outlined text: images on GitHub cannot load fonts."""
     font, k = GLYPHS[face], size / 1000
+    s = "".join(c if c in font else "?" for c in s)
     width = sum(font[c][0] * k + track * size for c in s) - track * size
     x -= {"start": 0, "middle": width / 2, "end": width}[anchor]
     out, at = [], 0.0
@@ -176,22 +178,22 @@ def brewbench(t):
             f'<circle r="17" fill="{t["hot"]}"/></g>{scale}{curve}')
 
 
-FRAMES = [("pitwall", "FYP-F1-PitStop-Optimization", "Pitwall", pitwall, "A circuit with the pit straight lit, beside a tyre"),
-          ("atlas", "atlas", "Atlas", atlas, "One stem feeding three containers, one of them rolled back"),
-          ("beanlog", "beanlog", "BeanLog", beanlog, "Coffee beans beside a ledger"),
-          ("brew-bench", "brew-bench", "Brew Bench", brewbench, "A V60 dripper from above, its ribs turning like petals")]
+FRAMES = [("pitwall", "FYP-F1-PitStop-Optimization", "Pitwall", "F1 pit-stop ML", pitwall, "A circuit with the pit straight lit, beside a tyre"),
+          ("atlas", "atlas", "Atlas", "self-hosted PaaS", atlas, "One stem feeding three containers, one of them rolled back"),
+          ("beanlog", "beanlog", "BeanLog", "coffee journal", beanlog, "Coffee beans beside a ledger"),
+          ("brew-bench", "brew-bench", "Brew Bench", "iOS brewing app", brewbench, "A V60 dripper from above, its ribs turning like petals")]
 
 
 CI = {"SUCCESS": "CI PASSED", "FAILURE": "CI FAILED", "ERROR": "CI FAILED", "PENDING": "CI RUNNING", "EXPECTED": "CI RUNNING"}
 
 
-def frame(t, i, title, art, alt, project):
+def frame(t, i, title, tag, art, alt, project):
     """The date burned into the corner is the last commit. The edge shows its CI result; no text means the project has no checks."""
     y, m, d = project["pushed"].split("-")
     edge = [(str(i), 30, "start"), (f"{i}A", 570, "end")] + ([(CI[project["ci"]], 300, "middle")] if project["ci"] else [])
-    body = (film(600, 460, t, edge) + f'<g transform="translate(0 14)">{art(t)}</g>'
-            + text(title, 44, 388, 56, t["ink"], "serif", -.01) + stamp(f"'{y[2:]} {m} {d}", 442, 366, 20, t["hot"]))
-    return svg(600, 460, f"{title}. {alt}. Last commit {project['pushed']}.", body)
+    body = (film(600, 460, t, edge) + f'<g transform="translate(0 4)">{art(t)}</g>'
+            + text(title, 44, 370, 56, t["ink"], "serif", -.01) + text(tag, 46, 400, 21, t["pink"]) + stamp(f"'{y[2:]} {m} {d}", 442, 378, 20, t["hot"]))
+    return svg(600, 460, f"{title}, {tag}. {alt}. Last commit {project['pushed']}.", body)
 
 
 # ---------------------------------------------------------------- the camera: live numbers
@@ -225,9 +227,9 @@ def camera(t, days, live):
 # ---------------------------------------------------------------- the tech stack: film canisters
 LANGUAGES = {"Python": "python", "TypeScript": "typescript", "Go": "go", "JavaScript": "javascript", "Shell": "gnubash", "Swift": "swift", "Dart": "dart"}
 NOT_CODE = {"HTML", "CSS", "SCSS", "CMake", "Dockerfile", "Go Template", "Makefile", "Mako", "Jupyter Notebook"}   # markup, templates, build files, notebooks
-SHELVES = [("Build", [("FastAPI", "fastapi"), ("React", "react"), ("Next.js", "nextdotjs"), ("SwiftUI", "swift"), ("Vapor", "vapor"), ("PostgreSQL", "postgresql")]),
-           ("Ship and plan", [("Docker", "docker"), ("Nginx", "nginx"), ("Actions", "githubactions"), ("Git", "git"), ("Jira", "jira"), ("Scrum", "SC")]),
-           ("Model and measure", [("XGBoost", "XG"), ("scikit-learn", "scikitlearn"), ("pandas", "pandas"), ("SHAP", "SH"), ("Power BI", "BI"), ("Analytics", "googleanalytics")])]
+SHELVES = [("build/", [("FastAPI", "fastapi"), ("React", "react"), ("Next.js", "nextdotjs"), ("SwiftUI", "swift"), ("Vapor", "vapor"), ("PostgreSQL", "postgresql")]),
+           ("ship/", [("GitHub", "github"), ("Actions", "githubactions"), ("Git", "git"), ("Docker", "docker"), ("Nginx", "nginx"), ("Jira", "jira")]),
+           ("data/", [("XGBoost", "XG"), ("scikit-learn", "scikitlearn"), ("pandas", "pandas"), ("SHAP", "SH"), ("Jupyter", "jupyter"), ("SQLite", "sqlite")])]
 
 
 def canister(x, y, t, name, logo, style, tongue=46):
@@ -275,6 +277,59 @@ def kit(t):
     return svg(1200, 780, "Tools: " + "; ".join(f"{shelf}: {', '.join(a for a, _ in tools)}" for shelf, tools in SHELVES) + ".", body)
 
 
+# ---------------------------------------------------------------- the year: every active day is a rose
+def robot(x, y, k, t):
+    """github-actions[bot], who develops the film. Its left eye is a lens."""
+    holes = "".join(f'<rect x="{-30 + i * 16}" y="22" width="10" height="9" rx="2" fill="{t["frame"]}"/>' for i in range(4))
+    return (f'<g transform="translate({n(x)} {n(y)}) scale({k})"><path d="M0-42V-58" stroke="{t["ink"]}" stroke-width="6"/><circle cy="-62" r="8" fill="{t["hot"]}"/>'
+            f'<rect x="-64" y="-14" width="12" height="28" rx="4" fill="{t["ink"]}"/><rect x="52" y="-14" width="12" height="28" rx="4" fill="{t["ink"]}"/>'
+            f'<rect x="-52" y="-44" width="104" height="86" rx="18" fill="{t["film"]}" stroke="{t["ink"]}" stroke-width="5"/>'
+            f'<circle cx="-20" cy="-9" r="21" fill="{t["frame"]}"/><circle cx="-20" cy="-9" r="12" fill="{t["hot"]}"/><circle cx="-25" cy="-14" r="4" fill="{t["rim"]}"/>'
+            f'<circle cx="25" cy="-9" r="10" fill="{t["frame"]}"/>{holes}</g>')
+
+
+def shooting_style(days):
+    """How the year was worked, in camera words."""
+    each = sum(c for _, c in days) / len(days)
+    weekend = sum(date.fromisoformat(d).weekday() > 4 for d, _ in days) / len(days)
+    return "Long Exposure" if len(days) >= 180 else "Burst Shooter" if each >= 10 else "Weekend Shooter" if weekend > .4 else "Steady Hand"
+
+
+def year(t, days, live):
+    first, last, counts = date.fromisoformat(live["from"]), date.fromisoformat(live["to"]), dict(days)
+    ranked, style, step = list(counts.values()), shooting_style(days), 21
+    each = round(sum(ranked) / len(ranked))
+    sunday = first - timedelta(days=(first.weekday() + 1) % 7)   # GitHub weeks start on Sunday
+    weeks = (last - sunday).days // 7 + 1
+    left, top = (1200 - weeks * step) / 2 + step / 2, 330
+    cells, roses, names, month = [], [], [], None
+    for i in range((last - first).days + 1):
+        day = first + timedelta(days=i)
+        week, weekday = divmod((day - sunday).days, 7)
+        x, y = left + week * step, top + weekday * step
+        if weekday == 0 and day.month != month and week < weeks - 2:
+            names += [text(MONTHS[day.month - 1], x - 8, top - 26, 18, t["soft"])] if month or day.day < 15 else []
+            month = day.month
+        cells.append(f"M{n(x - 7)} {n(y - 7)}h14v14h-14z")
+        count = counts.get(day.isoformat())
+        if count:
+            lv = level(count, ranked)
+            size, petals = 10.5 + lv, 5 + lv
+            roses.append(f'<g transform="translate({n(x)} {n(y)}) rotate({i * 47 % 360})" fill="{t["petals"][lv]}" stroke="{t["rim"]}" stroke-opacity=".6" stroke-width=".8">'
+                         + "".join(f'<path transform="rotate({n(k * 360 / petals)})" d="{petal(size, size * .5)}"/>' for k in range(petals))
+                         + f'<circle r="{n(size * .24)}" fill="{t["core"]}" stroke="none"/></g>')
+    corners = "".join(f'<path d="M{600 + a * 548} {174 + b * 34}V{174 + b * 62}H{600 + a * 520}"/>' for a in (-1, 1) for b in (-1, 1))
+    span = f"{first.day} {MONTHS[first.month - 1]} {first.year} - {last.day} {MONTHS[last.month - 1]} {last.year}"
+    body = (film(1200, 610, t, [(f"github.com/{LOGIN}", 30, "start"), (span, 1170, "end")])
+            + f'<g fill="none" stroke="{t["ink"]}" stroke-width="3">{corners}</g>'
+            + text("shooting style", 84, 166, 25, t["pink"]) + text(f"{len(days)} active days, {each} a day", 84, 200, 21, t["soft"])
+            + text(style, 1112, 200, 84, t["ink"], "serif", -.012, "end")
+            + "".join(names) + f'<path d="{"".join(cells)}" fill="{t["line"]}" stroke="{t["line"]}" stroke-width="3" stroke-linejoin="round" opacity=".45"/>' + "".join(roses)
+            + robot(66, 519, .3, t) + text("developed daily by github-actions[bot]", 98, 526, 20, t["soft"]))
+    return svg(1200, 610, f"{live['contributions']} contributions from {span}. Every active day is a rose, bigger for more contributions. Shooting style: {style}, "
+                          f"with {len(days)} active days and about {each} contributions on each.", body)
+
+
 # ---------------------------------------------------------------- the garden and the links
 def garden(t, guests):
     """The newest roses, six to a row. The film gets longer as more people leave one."""
@@ -308,45 +363,15 @@ def link(t, label, main):
     return svg(width, 56, label, body + text(label, 38, 36, 22, ink))
 
 
-# ---------------------------------------------------------------- the 3D rose
-def stl(path):
-    """The same spiral, folded upwards. GitHub opens .stl files in a 3D viewer."""
-    tris, petals, a, b = [], 21, 6, 5
-    for i in range(petals):
-        f, turn = (i + 1) / petals, math.radians(i * GOLDEN)
-        height, spread, lean = 26 + 10 * (1 - f), .75 + .25 * f, .12 + .85 * f ** 1.5
-        def at(u, v, f=f, turn=turn, height=height, spread=spread, lean=lean):
-            ang = turn + (u - .5) * 2 * spread * math.sqrt(max(.03, 1 - ((v - .5) / .53) ** 2))
-            r = 1.5 + 3 * f + height * v * math.sin(lean * (.35 + .65 * v))
-            curl = 5 * f * max(0, v - .75) ** 2 * 16
-            return ((r + curl) * math.cos(ang), (r + curl) * math.sin(ang), height * v * math.cos(lean * (.35 + .65 * v)) - curl * .5 - 4 * abs(u - .5) ** 2 * v)
-        for p in range(a):
-            for q in range(b):
-                c = [at(x / a, y / b) for x, y in ((p, q), (p+1, q), (p+1, q+1), (p, q+1))]
-                for tri in ((c[0], c[1], c[2]), (c[0], c[2], c[3])):
-                    tris += [tri, tri[::-1]]
-    with open(path, "wb") as out:
-        out.write(b"rose".ljust(80, b" ") + struct.pack("<I", len(tris)))
-        for tri in tris:
-            (x1, y1, z1), (x2, y2, z2), (x3, y3, z3) = tri
-            u, v = (x2-x1, y2-y1, z2-z1), (x3-x1, y3-y1, z3-z1)
-            nx, ny, nz = u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]
-            size = math.sqrt(nx*nx + ny*ny + nz*nz) or 1
-            out.write(struct.pack("<12fH", nx/size, ny/size, nz/size, *tri[0], *tri[1], *tri[2], 0))
-
-
 # ---------------------------------------------------------------- data
 PROFILE = """query($login:String!,$all:String!){
   user(login:$login){
     contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}
-    repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){nodes{name latestRelease{tagName url publishedAt}
+    repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){nodes{name
       languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}
       defaultBranchRef{target{... on Commit{committedDate statusCheckRollup{state}}}}}}
   }
   merged:search(query:$all,type:ISSUE,first:1){issueCount}
-}"""
-MERGED = """query($recent:String!,$after:String){
-  search(query:$recent,type:ISSUE,first:100,after:$after){pageInfo{hasNextPage endCursor} nodes{... on PullRequest{title url mergedAt repository{name}}}}
 }"""
 
 
@@ -362,60 +387,41 @@ def ask(query, **variables):
 
 def fetch():
     """Public data only: private repositories are never asked for."""
-    year_ago = (date.today() - timedelta(days=365)).isoformat()
-    merged = f"author:{LOGIN} user:{LOGIN} is:pr is:merged is:public"
-    data = ask(PROFILE, login=LOGIN, all=merged)
-    pulls, page = [], {"hasNextPage": True, "endCursor": None}
-    while page["hasNextPage"]:   # all of the past year, because search cannot sort by merge date
-        found = ask(MERGED, recent=f"{merged} merged:>={year_ago}", after=page["endCursor"])["search"]
-        pulls, page = pulls + found["nodes"], found["pageInfo"]
+    data = ask(PROFILE, login=LOGIN, all=f"author:{LOGIN} is:pr is:merged is:public")
     calendar = data["user"]["contributionsCollection"]["contributionCalendar"]
-    days = [[d["date"], d["contributionCount"]] for w in calendar["weeks"] for d in w["contributionDays"] if d["contributionCount"]]
-    sizes, projects, fresh, wanted = {}, {}, [], {repo for _, repo, *_ in FRAMES}
+    dates = [d for w in calendar["weeks"] for d in w["contributionDays"]]
+    days = [[d["date"], d["contributionCount"]] for d in dates if d["contributionCount"]]
+    sizes, projects, wanted = {}, {}, {repo for _, repo, *_ in FRAMES}
     for repo in data["user"]["repositories"]["nodes"]:
         for edge in repo["languages"]["edges"]:
             sizes[edge["node"]["name"]] = sizes.get(edge["node"]["name"], 0) + edge["size"]
-        if repo["latestRelease"]:
-            fresh.append([repo["latestRelease"]["publishedAt"], repo["name"], f"Released {repo['latestRelease']['tagName']}", repo["latestRelease"]["url"]])
         if repo["name"] in wanted:
             commit = repo["defaultBranchRef"]["target"]
             projects[repo["name"]] = {"pushed": commit["committedDate"][:10], "ci": (commit["statusCheckRollup"] or {}).get("state")}
-    per_repo = {}
-    for pr in sorted(pulls, key=lambda p: p["mergedAt"], reverse=True):
-        name = pr["repository"]["name"]
-        per_repo[name] = per_repo.get(name, 0) + 1
-        if name != LOGIN and per_repo[name] <= 4:
-            fresh.append([pr["mergedAt"], name, pr["title"], pr["url"]])
-    fresh = [item for item in fresh if item[0] > year_ago]
     if not days or wanted - set(projects):
         raise ValueError("GitHub sent an incomplete answer")
     live = {"contributions": calendar["totalContributions"], "merged": data["merged"]["issueCount"], "languages": dict(sorted(sizes.items())),
-            "projects": dict(sorted(projects.items())), "fresh": [[when[:10], *rest] for when, *rest in sorted(fresh, reverse=True)[:4]]}
-    (ROOT / "data/days.json").write_text(json.dumps(days) + "\n")
-    (ROOT / "data/github.json").write_text(json.dumps(live, indent=1) + "\n")
+            "projects": dict(sorted(projects.items())), "from": dates[0]["date"], "to": dates[-1]["date"]}
+    return days, live
 
 
-def plain(s):
-    """A title as inert Markdown: no links, HTML, mentions or formatting."""
-    s = " ".join(s.split())
-    s = s if len(s) <= 90 else s[:89].rstrip() + "…"
-    return "".join(f"&#{ord(c)};" if c in "\\`*_[]()<>|&#@~$!:" else c for c in s)
-
-
-def readme(live):
-    path = ROOT / "README.md"
-    before, rest = path.read_text().split("<!-- fresh:start -->\n")
-    after = rest.split("<!-- fresh:end -->")[1]
-    rows = [f"- `{when}` **{repo}** [{plain(title)}]({url})" for when, repo, title, url in live["fresh"]]
-    path.write_text(before + "<!-- fresh:start -->\n" + "\n".join(rows) + "\n<!-- fresh:end -->" + after)
+def too_slow(*_):
+    raise TimeoutError("GitHub took too long")
 
 
 def main():
     if "--fetch" in sys.argv:
+        signal.signal(signal.SIGALRM, too_slow)
+        signal.alarm(90)   # for the whole refresh: a socket timeout only limits each read
         try:
-            fetch()
+            days, live = fetch()
+            signal.alarm(0)   # never interrupt the saving
+            (ROOT / "data/days.json").write_text(json.dumps(days) + "\n")
+            (ROOT / "data/github.json").write_text(json.dumps(live, indent=1) + "\n")
         except (OSError, HTTPException, KeyError, TypeError, ValueError) as error:   # a new rose must not wait for this
             print(f"::warning::Could not refresh from GitHub, using the last saved data: {error!r}")
+        finally:
+            signal.alarm(0)
     days = json.loads((ROOT / "data/days.json").read_text())
     live = json.loads((ROOT / "data/github.json").read_text())
     guests = json.loads((ROOT / "data/garden.json").read_text())
@@ -423,16 +429,15 @@ def main():
         out = ROOT / "assets" / name
         out.mkdir(parents=True, exist_ok=True)
         (out / "hero.svg").write_text(hero(t, days))
-        for i, (slug, repo, title, art, alt) in enumerate(FRAMES, 1):
-            (out / f"{slug}.svg").write_text(frame(t, i, title, art, alt, live["projects"][repo]))
+        for i, (slug, repo, title, tag, art, alt) in enumerate(FRAMES, 1):
+            (out / f"{slug}.svg").write_text(frame(t, i, title, tag, art, alt, live["projects"][repo]))
         (out / "camera.svg").write_text(camera(t, days, live))
         (out / "languages.svg").write_text(languages(t, live))
         (out / "kit.svg").write_text(kit(t))
+        (out / "year.svg").write_text(year(t, days, live))
         (out / "garden.svg").write_text(garden(t, guests))
         for slug, label, main_link in (("portfolio", "Portfolio & CV", True), ("linkedin", "LinkedIn", False), ("email", "Email", False), ("leave-a-rose", "Leave a rose", True)):
             (out / f"link-{slug}.svg").write_text(link(t, label, main_link))
-    stl(ROOT / "assets/rose.stl")
-    readme(live)
 
 
 if __name__ == "__main__":
