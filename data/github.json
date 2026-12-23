@@ -1,6 +1,6 @@
 {
  "contributions": 570,
- "merged": 0,
+ "merged": 43,
  "languages": {
   "C": 4275,
   "C++": 69302,
@@ -42,12 +42,6 @@
    "ci": "SUCCESS"
   }
  },
- "fresh": [
-  [
-   "2026-11-28",
-   "atlas",
-   "Released v0.2.1",
-   "https://github.com/rizkyagungnurbaskoro/atlas/releases/tag/v0.2.1"
-  ]
- ]
+ "from": "2025-12-21",
+ "to": "2026-12-23"
 }
