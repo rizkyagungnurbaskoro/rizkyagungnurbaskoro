@@ -13,9 +13,15 @@ I'm a Computer Science graduate who builds the platform, trains the model and wo
 > [!IMPORTANT]
 > I'm based in Indonesia and available from **4 January 2027**.
 
+<a href="https://github.com/rizkyagungnurbaskoro?tab=overview"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/negative/camera.svg"><img src="assets/print/camera.svg" alt="A film camera showing my contributions, active days and merged pull requests. The lens has one blade for each weekday." width="100%"></picture></a>
+
+<p align="center"><sub>Live from GitHub, redrawn every day. The seven blades are the days of the week: the longer the blade, the more I got done.</sub></p>
+
 ## Contact sheet
 
 <a href="https://github.com/rizkyagungnurbaskoro/FYP-F1-PitStop-Optimization"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/negative/pitwall.svg"><img src="assets/print/pitwall.svg" alt="Frame 1: Pitwall" width="50%"></picture></a><a href="https://github.com/rizkyagungnurbaskoro/atlas"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/negative/atlas.svg"><img src="assets/print/atlas.svg" alt="Frame 2: Atlas" width="50%"></picture></a><a href="https://github.com/rizkyagungnurbaskoro/beanlog"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/negative/beanlog.svg"><img src="assets/print/beanlog.svg" alt="Frame 3: BeanLog" width="50%"></picture></a><a href="https://github.com/rizkyagungnurbaskoro/brew-bench"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/negative/brew-bench.svg"><img src="assets/print/brew-bench.svg" alt="Frame 4: Brew Bench" width="50%"></picture></a>
+
+The date burned into each photo is its last commit.
 
 1. **[Pitwall](https://github.com/rizkyagungnurbaskoro/FYP-F1-PitStop-Optimization)** helps decide when a Formula 1 car should pit, and shows why. Trained on 129,000+ laps from seven seasons, it improved F1-score by 15.6% over a telemetry-only baseline.[^1] **Silver Medal, iFYPX 2026.**<br>`XGBoost` `SHAP` `FastAPI` `Next.js`
 2. **[Atlas](https://github.com/rizkyagungnurbaskoro/atlas)** is a self-hosted platform for running containers on one machine. If a new version never becomes ready, the previous one comes back by itself. [Get the latest release](https://github.com/rizkyagungnurbaskoro/atlas/releases/latest).<br>`Go` `Docker` `Nginx` `Next.js`
@@ -30,6 +36,23 @@ flowchart LR
   brew["Brew Bench<br/>brew on the phone"] -->|"syncs brews"| bean["BeanLog<br/>keeps the journal"]
   atlas["Atlas<br/>deploys and routes"] -->|"planned beta host"| bean
 ```
+
+## Loaded with
+
+<a href="https://github.com/rizkyagungnurbaskoro?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/negative/languages.svg"><img src="assets/print/languages.svg" alt="Languages by share of the program code in my public repositories" width="100%"></picture></a>
+
+<p align="center"><sub>The more film is out, the more of my public code is in that language. Markup, templates, build files and notebooks are not counted.</sub></p>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/negative/kit.svg"><img src="assets/print/kit.svg" alt="Tools I use: FastAPI, React, Next.js, SwiftUI, Vapor, PostgreSQL, Docker, Nginx, GitHub Actions, Git, Jira, Scrum, XGBoost, scikit-learn, pandas, SHAP, Power BI and Google Analytics" width="100%"></picture>
+
+## Fresh from the darkroom
+
+<!-- fresh:start -->
+- `2026-12-22` **atlas** [build&#58; require Go 1.27.5 for the encoding/json security fix](https://github.com/rizkyagungnurbaskoro/atlas/pull/40)
+- `2026-11-28` **atlas** [Released v0.2.1](https://github.com/rizkyagungnurbaskoro/atlas/releases/tag/v0.2.1)
+- `2026-11-28` **atlas** [docs&#58; public README, dashboard screenshots and v0.2.1 release notes](https://github.com/rizkyagungnurbaskoro/atlas/pull/38)
+- `2026-11-28` **atlas** [chore&#58; repository cleanup before publication](https://github.com/rizkyagungnurbaskoro/atlas/pull/39)
+<!-- fresh:end -->
 
 **Still in the developer tray**
 
@@ -49,12 +72,12 @@ flowchart LR
 **Bachelor of Computer Science (Hons.)** · Universiti Putra Malaysia · 2026
 
 <details>
-<summary><b>Tools and certifications</b></summary>
+<summary><b>Certifications, and the full tool list as text</b></summary>
 <br>
 
 | Area | What I use |
 | :-- | :-- |
-| Engineering | Go, Python, TypeScript, Java, SQL, FastAPI, React, Next.js, Docker, Nginx, CI |
+| Engineering | Go, Python, TypeScript, Java, SQL, Swift, FastAPI, React, Next.js, SwiftUI, Vapor, PostgreSQL, Docker, Nginx, Git, GitHub Actions |
 | Data and AI | XGBoost, scikit-learn, pandas, SHAP, Power BI, Google Analytics |
 | Product | Scrum, Jira, requirements, UAT, product analytics |
 

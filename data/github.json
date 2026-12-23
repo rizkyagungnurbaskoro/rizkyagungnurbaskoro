@@ -1,0 +1,71 @@
+{
+ "contributions": 567,
+ "merged": 42,
+ "languages": {
+  "C": 4275,
+  "C++": 69302,
+  "CMake": 57132,
+  "CSS": 143792,
+  "Dart": 131833,
+  "Dockerfile": 3443,
+  "Go": 1078097,
+  "Go Template": 1222,
+  "HTML": 192568,
+  "Java": 18417,
+  "JavaScript": 346508,
+  "Jupyter Notebook": 322675,
+  "Kotlin": 430,
+  "Makefile": 155,
+  "Mako": 1186,
+  "Objective-C": 114,
+  "Python": 3202352,
+  "Ruby": 2803,
+  "Shell": 326023,
+  "Swift": 187567,
+  "TypeScript": 1239117
+ },
+ "projects": {
+  "FYP-F1-PitStop-Optimization": {
+   "pushed": "2026-12-17",
+   "ci": null
+  },
+  "atlas": {
+   "pushed": "2026-12-22",
+   "ci": "SUCCESS"
+  },
+  "beanlog": {
+   "pushed": "2026-12-21",
+   "ci": null
+  },
+  "brew-bench": {
+   "pushed": "2026-11-18",
+   "ci": "SUCCESS"
+  }
+ },
+ "fresh": [
+  [
+   "2026-12-22",
+   "atlas",
+   "build: require Go 1.27.5 for the encoding/json security fix",
+   "https://github.com/rizkyagungnurbaskoro/atlas/pull/40"
+  ],
+  [
+   "2026-11-28",
+   "atlas",
+   "Released v0.2.1",
+   "https://github.com/rizkyagungnurbaskoro/atlas/releases/tag/v0.2.1"
+  ],
+  [
+   "2026-11-28",
+   "atlas",
+   "docs: public README, dashboard screenshots and v0.2.1 release notes",
+   "https://github.com/rizkyagungnurbaskoro/atlas/pull/38"
+  ],
+  [
+   "2026-11-28",
+   "atlas",
+   "chore: repository cleanup before publication",
+   "https://github.com/rizkyagungnurbaskoro/atlas/pull/39"
+  ]
+ ]
+}
