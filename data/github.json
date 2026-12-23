@@ -1,6 +1,6 @@
 {
- "contributions": 567,
- "merged": 42,
+ "contributions": 570,
+ "merged": 0,
  "languages": {
   "C": 4275,
   "C++": 69302,
@@ -44,28 +44,10 @@
  },
  "fresh": [
   [
-   "2026-12-22",
-   "atlas",
-   "build: require Go 1.27.5 for the encoding/json security fix",
-   "https://github.com/rizkyagungnurbaskoro/atlas/pull/40"
-  ],
-  [
    "2026-11-28",
    "atlas",
    "Released v0.2.1",
    "https://github.com/rizkyagungnurbaskoro/atlas/releases/tag/v0.2.1"
-  ],
-  [
-   "2026-11-28",
-   "atlas",
-   "docs: public README, dashboard screenshots and v0.2.1 release notes",
-   "https://github.com/rizkyagungnurbaskoro/atlas/pull/38"
-  ],
-  [
-   "2026-11-28",
-   "atlas",
-   "chore: repository cleanup before publication",
-   "https://github.com/rizkyagungnurbaskoro/atlas/pull/39"
   ]
  ]
 }

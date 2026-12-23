@@ -48,10 +48,7 @@ flowchart LR
 ## Fresh from the darkroom
 
 <!-- fresh:start -->
-- `2026-12-22` **atlas** [build&#58; require Go 1.27.5 for the encoding/json security fix](https://github.com/rizkyagungnurbaskoro/atlas/pull/40)
 - `2026-11-28` **atlas** [Released v0.2.1](https://github.com/rizkyagungnurbaskoro/atlas/releases/tag/v0.2.1)
-- `2026-11-28` **atlas** [docs&#58; public README, dashboard screenshots and v0.2.1 release notes](https://github.com/rizkyagungnurbaskoro/atlas/pull/38)
-- `2026-11-28` **atlas** [chore&#58; repository cleanup before publication](https://github.com/rizkyagungnurbaskoro/atlas/pull/39)
 <!-- fresh:end -->
 
 **Still in the developer tray**
