@@ -1,27 +1,67 @@
-# 💫 About Me:
-I’m a 3rd-year Computer Science student at UPM with a strong interest in data analysis, machine learning, and AI. <br>My goal is to apply these skills in the motorsport industry. <br>On my GitHub, you’ll find projects that showcase my passion for turning data into insights and building intelligent systems. <br>Feel free to explore my repositories, open an issue, or get in touch—I’m always eager to collaborate and learn!
+<p>
+<a href="https://rizkyagungn.netlify.app">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+    <img src="assets/header-light.svg" alt="Rizky Agung Nurbaskoro. Software engineering, applied AI, product." width="100%">
+  </picture>
+</a>
+</p>
 
+I build software end to end: the deployment platform, the model, and the product decisions around them. I graduated in Computer Science from Universiti Putra Malaysia in 2026 and spent March to September as a Product Owner intern at Maxis, working on the Hotlink mobile app.
 
-## 🌐 Socials:
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/rizky.aa.n) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/rizkyaan) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:rizky.nurbaskoro@gmail.com) 
+**I'm based in Indonesia and available from 4 January 2027.**
 
-# 💻 Tech Stack:
-![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white) ![Ruby](https://img.shields.io/badge/ruby-%23CC342D.svg?style=for-the-badge&logo=ruby&logoColor=white) ![Swift](https://img.shields.io/badge/swift-F54A2A?style=for-the-badge&logo=swift&logoColor=white) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![Kotlin](https://img.shields.io/badge/kotlin-%237F52FF.svg?style=for-the-badge&logo=kotlin&logoColor=white) ![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-%23039BE5.svg?style=for-the-badge&logo=firebase) ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white) ![Oracle](https://img.shields.io/badge/Oracle-F80000?style=for-the-badge&logo=oracle&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![.Net](https://img.shields.io/badge/.NET-5C2D91?style=for-the-badge&logo=.net&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Django](https://img.shields.io/badge/django-%23092E20.svg?style=for-the-badge&logo=django&logoColor=white) ![Apache](https://img.shields.io/badge/apache-%23D42029.svg?style=for-the-badge&logo=apache&logoColor=white) ![JavaFX](https://img.shields.io/badge/javafx-%23FF0000.svg?style=for-the-badge&logo=javafx&logoColor=white) ![Thymeleaf](https://img.shields.io/badge/Thymeleaf-%23005C0F.svg?style=for-the-badge&logo=Thymeleaf&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![Anaconda](https://img.shields.io/badge/Anaconda-%2344A833.svg?style=for-the-badge&logo=anaconda&logoColor=white) ![Angular](https://img.shields.io/badge/angular-%23DD0031.svg?style=for-the-badge&logo=angular&logoColor=white) ![Angular.js](https://img.shields.io/badge/angular.js-%23E23237.svg?style=for-the-badge&logo=angularjs&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white) ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-a08021?style=for-the-badge&logo=firebase&logoColor=ffcd34) ![Adobe Premiere Pro](https://img.shields.io/badge/Adobe%20Premiere%20Pro-9999FF.svg?style=for-the-badge&logo=Adobe%20Premiere%20Pro&logoColor=white) ![Adobe Lightroom](https://img.shields.io/badge/Adobe%20Lightroom-31A8FF.svg?style=for-the-badge&logo=Adobe%20Lightroom&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![Arduino](https://img.shields.io/badge/-Arduino-00979D?style=for-the-badge&logo=Arduino&logoColor=white) ![Steam](https://img.shields.io/badge/steam-%23000000.svg?style=for-the-badge&logo=steam&logoColor=white) ![Riot Games](https://img.shields.io/badge/riotgames-D32936.svg?style=for-the-badge&logo=riotgames&logoColor=white)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.vercel.app/api?username=rizkyagungnurbaskoro&theme=codeSTACKr&hide_border=false&include_all_commits=false&count_private=true)<br/>
-![](https://nirzak-streak-stats.vercel.app/?user=rizkyagungnurbaskoro&theme=codeSTACKr&hide_border=false)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=rizkyagungnurbaskoro&theme=codeSTACKr&hide_border=false&include_all_commits=false&count_private=true&layout=compact)
+[![Portfolio and CV](https://img.shields.io/badge/Portfolio_%26_CV-C2410C?style=for-the-badge)](https://rizkyagungn.netlify.app) [![LinkedIn](https://img.shields.io/badge/LinkedIn-57534E?style=for-the-badge)](https://linkedin.com/in/rizkyaan) [![Email](https://img.shields.io/badge/Email-57534E?style=for-the-badge)](mailto:rizky.nurbaskoro@gmail.com)
 
-## 🏆 GitHub Trophies
-![](https://github-profile-trophy.vercel.app/?username=rizkyagungnurbaskoro&theme=radical&no-frame=false&no-bg=false&margin-w=4)
+## Selected work
 
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=vetical&theme=tokyonight)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/rizkyagungnurbaskoro/FYP-F1-PitStop-Optimization"><img src="assets/pitwall.svg" alt="Pitwall cover: a circuit outline with a pit window" width="100%"></a>
+      <h3><a href="https://github.com/rizkyagungnurbaskoro/FYP-F1-PitStop-Optimization">Pitwall</a></h3>
+      <p>Helps decide when a Formula 1 car should pit, and shows why. Trained on 129,000+ laps from seven seasons and tested on races the model had never seen. Improved F1-score by 15.6% over a telemetry-only baseline.</p>
+      <p><b>Silver Medal, iFYPX 2026</b></p>
+      <p><code>XGBoost</code> <code>SHAP</code> <code>FastAPI</code> <code>Next.js</code></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/rizkyagungnurbaskoro/atlas"><img src="assets/atlas.svg" alt="Atlas cover: a controller routing to three apps" width="100%"></a>
+      <h3><a href="https://github.com/rizkyagungnurbaskoro/atlas">Atlas</a></h3>
+      <p>A self-hosted platform for running containers on one machine. Describe an app in JSON, deploy it from the CLI or dashboard, and get the previous version back automatically if the new one never becomes ready.</p>
+      <p><b><a href="https://github.com/rizkyagungnurbaskoro/atlas/releases/latest">Latest release</a></b> for Linux and macOS</p>
+      <p><code>Go</code> <code>Docker</code> <code>Nginx</code> <code>Next.js</code></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/rizkyagungnurbaskoro/beanlog"><img src="assets/beanlog.svg" alt="BeanLog cover: beans, recipes, brews and tastings" width="100%"></a>
+      <h3><a href="https://github.com/rizkyagungnurbaskoro/beanlog">BeanLog</a></h3>
+      <p>A coffee journal for beans, versioned recipes, tastings and stock. Each account has a private workspace, and a retried request never deducts the same dose twice. In preparation for a closed beta.</p>
+      <p><code>FastAPI</code> <code>React</code> <code>TypeScript</code> <code>PostgreSQL</code></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/rizkyagungnurbaskoro/brew-bench"><img src="assets/brew-bench.svg" alt="Brew Bench cover: a brewing curve" width="100%"></a>
+      <h3><a href="https://github.com/rizkyagungnurbaskoro/brew-bench">Brew Bench</a></h3>
+      <p>An iOS brewing app with 24 V60, Hario Switch and espresso recipes that adjust to your dose, roast and ratio. It works offline and syncs between devices. Tested in the simulator so far.</p>
+      <p><code>SwiftUI</code> <code>SwiftData</code> <code>Vapor</code> <code>JavaScript</code></p>
+    </td>
+  </tr>
+</table>
 
-### 🔝 Top Contributed Repo
-![](https://github-contributor-stats.vercel.app/api?username=rizkyagungnurbaskoro&limit=5&theme=dark&combine_all_yearly_contributions=true)
+**Also:** [Motorsports Labs](https://github.com/rizkyagungnurbaskoro/motorsports-labs) (racing dashboards and telemetry demos), [Platform Risk Scoring](https://github.com/rizkyagungnurbaskoro/Platform-Risk-Scoring) (fraud scoring with allow, review and block decisions) and an [insurance risk model](https://github.com/rizkyagungnurbaskoro/Insurance-Risk-Model).
 
----
-[![](https://visitcount.itsvg.in/api?id=rizkyagungnurbaskoro&icon=0&color=0)](https://visitcount.itsvg.in)
+## Experience
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+**Product Owner Intern, Maxis** · Hotlink mobile app · March to September 2026
+
+- Analyzed 244,000+ customer feedback responses, which informed a roadmap recommendation approved by senior management.
+- Built a five-view customer intelligence dashboard in React.
+- Broke a revamp epic into 14 Jira stories with acceptance criteria, and ran 69 UAT test cases.
+
+## Toolbox
+
+- **Engineering**: Go, Python, TypeScript, Java, SQL, FastAPI, React, Next.js, Docker, Nginx, CI
+- **Data and AI**: XGBoost, scikit-learn, pandas, SHAP, Power BI, Google Analytics
+- **Product**: Scrum, Jira, requirements, UAT, product analytics
+
+**Certifications:** [Professional Scrum Product Owner I](https://www.credly.com/badges/4e47b1ce-d088-4a12-952c-88ea68a8f78f) · [AWS Academy Cloud Foundations](https://www.credly.com/badges/a92888b4-a8f4-4911-8e0b-287b9980b6f4) · Google Foundations of Cybersecurity

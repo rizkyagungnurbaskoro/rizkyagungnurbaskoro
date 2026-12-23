@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="SELF-HOSTED PAAS · GO · DOCKER">
+  <defs>
+    <linearGradient id="vc" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff6b35"/><stop offset="1" stop-color="#f5f3f0"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5f3f0" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#f5f3f0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="vfade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6b35" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ff6b35" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="62%">
+      <stop offset="0" stop-color="#ff6b35" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#ff6b35" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#ffffff" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="750" fill="#0a0a0b"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+
+  <path d="M340 360H470" fill="none" stroke="#ff6b35" stroke-opacity=".8" stroke-width="3" stroke-dasharray="9 8"/><path d="M730 360C800 360 800 240 880 240" fill="none" stroke="#ff6b35" stroke-opacity=".8" stroke-width="3" stroke-dasharray="9 8"/><path d="M730 360H880" fill="none" stroke="#ff6b35" stroke-opacity=".8" stroke-width="3" stroke-dasharray="9 8"/><path d="M730 360C800 360 800 480 880 480" fill="none" stroke="#ff6b35" stroke-opacity=".8" stroke-width="3" stroke-dasharray="9 8"/>
+  <rect x="120" y="320" width="220" height="80" rx="10" fill="#f5f3f0" fill-opacity=".06" stroke="#f5f3f0" stroke-width="2.5"/><text x="230.0" y="367" text-anchor="middle" font-family="ui-monospace,monospace" font-size="18" letter-spacing="2.5" fill="#fff" fill-opacity=".85">CLI · UI</text>
+  <rect x="470" y="320" width="260" height="80" rx="10" fill="#f5f3f0" fill-opacity=".06" stroke="#ff6b35" stroke-width="2.5"/><text x="600.0" y="367" text-anchor="middle" font-family="ui-monospace,monospace" font-size="18" letter-spacing="2.5" fill="#fff" fill-opacity=".85">CONTROLLER</text>
+  <rect x="880" y="200" width="200" height="80" rx="10" fill="#f5f3f0" fill-opacity=".06" stroke="#f5f3f0" stroke-width="2.5"/><text x="980.0" y="247" text-anchor="middle" font-family="ui-monospace,monospace" font-size="18" letter-spacing="2.5" fill="#fff" fill-opacity=".85">APP 1</text><rect x="880" y="320" width="200" height="80" rx="10" fill="#f5f3f0" fill-opacity=".06" stroke="#f5f3f0" stroke-width="2.5"/><text x="980.0" y="367" text-anchor="middle" font-family="ui-monospace,monospace" font-size="18" letter-spacing="2.5" fill="#fff" fill-opacity=".85">APP 2</text><rect x="880" y="440" width="200" height="80" rx="10" fill="#f5f3f0" fill-opacity=".06" stroke="#f5f3f0" stroke-width="2.5"/><text x="980.0" y="487" text-anchor="middle" font-family="ui-monospace,monospace" font-size="18" letter-spacing="2.5" fill="#fff" fill-opacity=".85">APP 3</text>
+  <g font-family="ui-monospace,monospace" fill="#fff">
+    <text x="120" y="140" font-size="58" fill-opacity=".95" letter-spacing="-1">ATLAS</text>
+    <text x="120" y="176" font-size="17" letter-spacing="3" fill="#f5f3f0" fill-opacity=".8">DEPLOY · ROUTE · ROLL BACK</text>
+  </g>
+
+  <!-- HUD corner brackets -->
+  <path d="M40 74V40h34" fill="none" stroke="#ff6b35" stroke-opacity=".85" stroke-width="3"/>
+  <path d="M1160 676v34h-34" fill="none" stroke="#f5f3f0" stroke-opacity=".85" stroke-width="3"/>
+
+  <text x="40" y="712" font-family="ui-monospace,'JetBrains Mono',monospace" font-size="19"
+        letter-spacing="4.5" fill="#ffffff" fill-opacity=".62">SELF-HOSTED PAAS · GO · DOCKER</text>
+</svg>
