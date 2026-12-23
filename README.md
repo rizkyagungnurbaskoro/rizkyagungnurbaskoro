@@ -1,27 +1,89 @@
-# 💫 About Me:
-I’m a 3rd-year Computer Science student at UPM with a strong interest in data analysis, machine learning, and AI. <br>My goal is to apply these skills in the motorsport industry. <br>On my GitHub, you’ll find projects that showcase my passion for turning data into insights and building intelligent systems. <br>Feel free to explore my repositories, open an issue, or get in touch—I’m always eager to collaborate and learn!
+<!-- The images are drawn by film/render.py from data/. Do not edit the SVG files by hand. -->
 
+<a href="https://rizkyagungn.netlify.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/negative/hero.svg"><img src="assets/print/hero.svg" alt="Rizky Agung Nurbaskoro. Software, applied AI, product. A rose with one petal for each recent day with contributions." width="100%"></picture></a>
 
-## 🌐 Socials:
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/rizky.aa.n) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/rizkyaan) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:rizky.nurbaskoro@gmail.com) 
+<p align="center">
+<a href="https://rizkyagungn.netlify.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/negative/link-portfolio.svg"><img src="assets/print/link-portfolio.svg" alt="Portfolio and CV" height="40"></picture></a>
+<a href="https://linkedin.com/in/rizkyaan"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/negative/link-linkedin.svg"><img src="assets/print/link-linkedin.svg" alt="LinkedIn" height="40"></picture></a>
+<a href="mailto:rizky.nurbaskoro@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/negative/link-email.svg"><img src="assets/print/link-email.svg" alt="Email" height="40"></picture></a>
+</p>
 
-# 💻 Tech Stack:
-![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white) ![Ruby](https://img.shields.io/badge/ruby-%23CC342D.svg?style=for-the-badge&logo=ruby&logoColor=white) ![Swift](https://img.shields.io/badge/swift-F54A2A?style=for-the-badge&logo=swift&logoColor=white) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![Kotlin](https://img.shields.io/badge/kotlin-%237F52FF.svg?style=for-the-badge&logo=kotlin&logoColor=white) ![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-%23039BE5.svg?style=for-the-badge&logo=firebase) ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white) ![Oracle](https://img.shields.io/badge/Oracle-F80000?style=for-the-badge&logo=oracle&logoColor=white) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![.Net](https://img.shields.io/badge/.NET-5C2D91?style=for-the-badge&logo=.net&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Django](https://img.shields.io/badge/django-%23092E20.svg?style=for-the-badge&logo=django&logoColor=white) ![Apache](https://img.shields.io/badge/apache-%23D42029.svg?style=for-the-badge&logo=apache&logoColor=white) ![JavaFX](https://img.shields.io/badge/javafx-%23FF0000.svg?style=for-the-badge&logo=javafx&logoColor=white) ![Thymeleaf](https://img.shields.io/badge/Thymeleaf-%23005C0F.svg?style=for-the-badge&logo=Thymeleaf&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![Anaconda](https://img.shields.io/badge/Anaconda-%2344A833.svg?style=for-the-badge&logo=anaconda&logoColor=white) ![Angular](https://img.shields.io/badge/angular-%23DD0031.svg?style=for-the-badge&logo=angular&logoColor=white) ![Angular.js](https://img.shields.io/badge/angular.js-%23E23237.svg?style=for-the-badge&logo=angularjs&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white) ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-a08021?style=for-the-badge&logo=firebase&logoColor=ffcd34) ![Adobe Premiere Pro](https://img.shields.io/badge/Adobe%20Premiere%20Pro-9999FF.svg?style=for-the-badge&logo=Adobe%20Premiere%20Pro&logoColor=white) ![Adobe Lightroom](https://img.shields.io/badge/Adobe%20Lightroom-31A8FF.svg?style=for-the-badge&logo=Adobe%20Lightroom&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=for-the-badge&logo=scikit-learn&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![Arduino](https://img.shields.io/badge/-Arduino-00979D?style=for-the-badge&logo=Arduino&logoColor=white) ![Steam](https://img.shields.io/badge/steam-%23000000.svg?style=for-the-badge&logo=steam&logoColor=white) ![Riot Games](https://img.shields.io/badge/riotgames-D32936.svg?style=for-the-badge&logo=riotgames&logoColor=white)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.vercel.app/api?username=rizkyagungnurbaskoro&theme=codeSTACKr&hide_border=false&include_all_commits=false&count_private=true)<br/>
-![](https://nirzak-streak-stats.vercel.app/?user=rizkyagungnurbaskoro&theme=codeSTACKr&hide_border=false)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=rizkyagungnurbaskoro&theme=codeSTACKr&hide_border=false&include_all_commits=false&count_private=true&layout=compact)
+I'm a Computer Science graduate who builds the platform, trains the model and works out what the product needs. The rose is my GitHub activity: every petal is a day I contributed, brighter when it was a busy one.
 
-## 🏆 GitHub Trophies
-![](https://github-profile-trophy.vercel.app/?username=rizkyagungnurbaskoro&theme=radical&no-frame=false&no-bg=false&margin-w=4)
+> [!IMPORTANT]
+> I'm based in Indonesia and available from **4 January 2027**.
 
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=vetical&theme=tokyonight)
+## Contact sheet
 
-### 🔝 Top Contributed Repo
-![](https://github-contributor-stats.vercel.app/api?username=rizkyagungnurbaskoro&limit=5&theme=dark&combine_all_yearly_contributions=true)
+<a href="https://github.com/rizkyagungnurbaskoro/FYP-F1-PitStop-Optimization"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/negative/pitwall.svg"><img src="assets/print/pitwall.svg" alt="Frame 1: Pitwall" width="50%"></picture></a><a href="https://github.com/rizkyagungnurbaskoro/atlas"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/negative/atlas.svg"><img src="assets/print/atlas.svg" alt="Frame 2: Atlas" width="50%"></picture></a><a href="https://github.com/rizkyagungnurbaskoro/beanlog"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/negative/beanlog.svg"><img src="assets/print/beanlog.svg" alt="Frame 3: BeanLog" width="50%"></picture></a><a href="https://github.com/rizkyagungnurbaskoro/brew-bench"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/negative/brew-bench.svg"><img src="assets/print/brew-bench.svg" alt="Frame 4: Brew Bench" width="50%"></picture></a>
 
----
-[![](https://visitcount.itsvg.in/api?id=rizkyagungnurbaskoro&icon=0&color=0)](https://visitcount.itsvg.in)
+1. **[Pitwall](https://github.com/rizkyagungnurbaskoro/FYP-F1-PitStop-Optimization)** helps decide when a Formula 1 car should pit, and shows why. Trained on 129,000+ laps from seven seasons, it improved F1-score by 15.6% over a telemetry-only baseline.[^1] **Silver Medal, iFYPX 2026.**<br>`XGBoost` `SHAP` `FastAPI` `Next.js`
+2. **[Atlas](https://github.com/rizkyagungnurbaskoro/atlas)** is a self-hosted platform for running containers on one machine. If a new version never becomes ready, the previous one comes back by itself. [Get the latest release](https://github.com/rizkyagungnurbaskoro/atlas/releases/latest).<br>`Go` `Docker` `Nginx` `Next.js`
+3. **[BeanLog](https://github.com/rizkyagungnurbaskoro/beanlog)** is a coffee journal for beans, versioned recipes, tastings and stock. Each account has a private workspace, and a retried request never deducts the same dose twice.<br>`FastAPI` `React` `TypeScript` `PostgreSQL`
+4. **[Brew Bench](https://github.com/rizkyagungnurbaskoro/brew-bench)** is an iOS app with 24 V60, Hario Switch and espresso recipes that adjust to your dose, roast and ratio. It works offline and syncs between devices.<br>`SwiftUI` `SwiftData` `Vapor` `JavaScript`
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+Three of them are built to work together:
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#F4709B", "primaryTextColor": "#2B0817", "primaryBorderColor": "#A30D43", "lineColor": "#D42A66", "edgeLabelBackground": "#FFE9EF", "tertiaryTextColor": "#2B0817"}}}%%
+flowchart LR
+  brew["Brew Bench<br/>brew on the phone"] -->|"syncs brews"| bean["BeanLog<br/>keeps the journal"]
+  atlas["Atlas<br/>deploys and routes"] -->|"planned beta host"| bean
+```
+
+**Still in the developer tray**
+
+- [x] Pitwall: Silver Medal at iFYPX 2026
+- [x] Atlas: v0.2.1 released for Linux and macOS
+- [ ] BeanLog: open the closed beta
+- [ ] Brew Bench: first run on a real iPhone
+
+## Experience
+
+**Product Owner Intern, Maxis** · Hotlink mobile app · March to September 2026
+
+- Analyzed 244,000+ customer feedback responses, which informed a roadmap recommendation approved by senior management.
+- Built a five-view customer intelligence dashboard in React.
+- Broke a revamp epic into 14 Jira stories with acceptance criteria, and ran 69 UAT test cases.
+
+**Bachelor of Computer Science (Hons.)** · Universiti Putra Malaysia · 2026
+
+<details>
+<summary><b>Tools and certifications</b></summary>
+<br>
+
+| Area | What I use |
+| :-- | :-- |
+| Engineering | Go, Python, TypeScript, Java, SQL, FastAPI, React, Next.js, Docker, Nginx, CI |
+| Data and AI | XGBoost, scikit-learn, pandas, SHAP, Power BI, Google Analytics |
+| Product | Scrum, Jira, requirements, UAT, product analytics |
+
+- [Professional Scrum Product Owner I](https://www.credly.com/badges/4e47b1ce-d088-4a12-952c-88ea68a8f78f), Scrum.org
+- [AWS Academy Cloud Foundations](https://www.credly.com/badges/a92888b4-a8f4-4911-8e0b-287b9980b6f4)
+- Google Foundations of Cybersecurity
+
+</details>
+
+<details>
+<summary><b>How the rose grows</b></summary>
+<br>
+
+Petal $n$ of $N$ is one active day, the oldest in the heart and the newest outside. Each one turns by the golden angle, the same angle many real flowers use, so no two petals line up:
+
+$$\theta_n = n \times 137.5^\circ \qquad r_n = R \left(0.17 + 0.83 \left(\tfrac{n}{N}\right)^{0.72}\right)$$
+
+[A script](film/render.py) draws it as plain SVG, and [a workflow](.github/workflows/develop.yml) redraws it every day. In dark mode you see the negative, in light mode the print. There is also [a 3D rose you can turn around](assets/rose.stl).
+
+</details>
+
+## Leave a rose
+
+<a href="https://github.com/rizkyagungnurbaskoro/rizkyagungnurbaskoro/issues/new?title=Leave+a+rose&body=Press+Create+and+your+rose+joins+the+guest+roll+in+about+a+minute."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/negative/garden.svg"><img src="assets/print/garden.svg" alt="The guest roll: roses left by visitors" width="100%"></picture></a>
+
+<p align="center">
+<a href="https://github.com/rizkyagungnurbaskoro/rizkyagungnurbaskoro/issues/new?title=Leave+a+rose&body=Press+Create+and+your+rose+joins+the+guest+roll+in+about+a+minute."><picture><source media="(prefers-color-scheme: dark)" srcset="assets/negative/link-leave-a-rose.svg"><img src="assets/print/link-leave-a-rose.svg" alt="Leave a rose" height="40"></picture></a>
+</p>
+
+<p align="center"><sub>It opens a prefilled issue. Press Create, and a rose with your username appears here in about a minute. The roll shows the 18 newest.</sub></p>
+
+[^1]: Tested on races the model had never seen, using race-wise GroupKFold.

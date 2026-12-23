@@ -1,0 +1,51 @@
+# Develops the film: redraws the profile images every day and whenever someone leaves a rose.
+# Commits only data/ and assets/. From an issue it uses the author's username, never the text.
+name: Develop the film
+
+on:
+  schedule:
+    - cron: "17 22 * * *"
+  issues:
+    types: [opened]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: develop
+
+jobs:
+  develop:
+    if: github.event_name != 'issues' || github.event.issue.title == 'Leave a rose'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      # Reads every open rose, so none is lost when several people leave one at the same time.
+      - name: Collect the roses
+        run: |
+          gh issue list --state open --limit 1000 --json number,title,author \
+            --jq '[.[] | select(.title == "Leave a rose") | {number, author: {login: .author.login}}]' > "$RUNNER_TEMP/roses.json"
+          python3 film/garden.py < "$RUNNER_TEMP/roses.json" > "$RUNNER_TEMP/accepted.txt"
+      - name: Redraw
+        run: python3 film/render.py --fetch
+      - name: Save
+        run: |
+          git add data assets
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: develop the film"
+          git push origin HEAD:main
+      - name: Thank the guests
+        run: |
+          while read -r number; do
+            gh issue close "$number" --comment "Thank you for the rose. The guest roll shows the 18 newest: https://github.com/$GITHUB_REPOSITORY_OWNER"
+          done < "$RUNNER_TEMP/accepted.txt"
