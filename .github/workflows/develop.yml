@@ -1,5 +1,6 @@
-# Develops the film: redraws the profile images every day and whenever someone leaves a rose.
-# Commits only data/ and assets/. From an issue it uses the author's username, never the text.
+# Develops the film: refreshes the profile from GitHub every day and whenever someone leaves a rose.
+# Commits only data/, assets/ and the "Fresh from the darkroom" list in README.md.
+# From an issue it uses the author's username, never the text.
 name: Develop the film
 
 on:
@@ -31,14 +32,17 @@ jobs:
       # Reads every open rose, so none is lost when several people leave one at the same time.
       - name: Collect the roses
         run: |
-          gh issue list --state open --limit 1000 --json number,title,author \
-            --jq '[.[] | select(.title == "Leave a rose") | {number, author: {login: .author.login}}]' > "$RUNNER_TEMP/roses.json"
-          python3 film/garden.py < "$RUNNER_TEMP/roses.json" > "$RUNNER_TEMP/accepted.txt"
+          set -o pipefail
+          if ! gh api --paginate "repos/$GH_REPO/issues?state=open&per_page=100" \
+            --jq '.[] | select(.title == "Leave a rose" and .pull_request == null) | {number, author: {login: .user.login}}' \
+            | jq -s . | python3 film/garden.py > "$RUNNER_TEMP/accepted.txt"; then
+            echo "::warning::Could not read every rose. The rest stay open for the next run."
+          fi
       - name: Redraw
         run: python3 film/render.py --fetch
       - name: Save
         run: |
-          git add data assets
+          git add data assets README.md
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
